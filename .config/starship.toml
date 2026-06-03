@@ -1,0 +1,78 @@
+format = """
+[](color_pink)\
+[ 🦊 $username ](bg:color_pink fg:color_bg)\
+[](fg:color_pink bg:color_mauve)\
+[ $directory ](bg:color_mauve fg:color_bg)\
+[](fg:color_mauve bg:color_blue)\
+$git_branch\
+$git_status\
+[](fg:color_blue bg:color_teal)\
+$python\
+$nodejs\
+[](fg:color_teal bg:color_surface)\
+[  $time ](bg:color_surface fg:color_fg)\
+[](fg:color_surface)\
+\n$character"""
+
+palette = 'catppuccin'
+
+[palettes.catppuccin]
+color_bg      = '#1e1e2e'
+color_fg      = '#cdd6f4'
+color_surface = '#313244'
+color_pink    = '#f5c2e7'
+color_mauve   = '#cba4f7'
+color_blue    = '#89b4fa'
+color_teal    = '#94e2d5'
+
+[username]
+show_always = true
+style_user = "bg:color_pink fg:color_bg"
+style_root = "bg:color_pink fg:color_bg"
+format = '[ $user ]($style)'
+
+[directory]
+style = "bg:color_mauve fg:color_bg"
+format = "[ 󰉋 $path ]($style)"
+truncation_length = 3
+truncation_symbol = "…/"
+
+[git_branch]
+symbol = ""
+style = "bg:color_blue fg:color_bg"
+format = '[[ $symbol $branch ](bg:color_blue fg:color_bg)]($style)'
+
+[git_status]
+style = "bg:color_blue fg:color_bg"
+format = '[[($all_status$ahead_behind )](bg:color_blue fg:color_bg)]($style)'
+
+[python]
+symbol = ""
+style = "bg:color_teal fg:color_bg"
+format = '[[ $symbol $version ](bg:color_teal fg:color_bg)]($style)'
+
+[nodejs]
+symbol = ""
+style = "bg:color_teal fg:color_bg"
+format = '[[ $symbol $version ](bg:color_teal fg:color_bg)]($style)'
+
+[java]
+symbol = ""
+style = "bg:color_teal fg:color_bg"
+format = '[[ $symbol $version ](bg:color_teal fg:color_bg)]($style)'
+
+[docker_context]
+symbol = ""
+style = "bg:color_teal fg:color_bg"
+format = '[[ $symbol $context ](bg:color_teal fg:color_bg)]($style)'
+only_with_files = true
+
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "bg:color_surface fg:color_fg"
+format = '[$time ]($style)'
+
+[character]
+success_symbol = '[❯](bold #cba4f7)'
+error_symbol = '[❯](bold #f38ba8)'
